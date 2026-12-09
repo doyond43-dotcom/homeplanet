@@ -10,7 +10,7 @@ export default function OkeechobeeEventPage() {
   const [helperName, setHelperName] = useState("");
   const [helperPhone, setHelperPhone] = useState("");
   const [helperEmail, setHelperEmail] = useState("");
-  const [helperType, setHelperType] = useState("General Volunteer");
+  const [helperType, setHelperType] = useState("General Help");
   const [helperNotes, setHelperNotes] = useState("");
   const [coordinatorBackground, setCoordinatorBackground] = useState("");
   const [coordinatorWhyHelp, setCoordinatorWhyHelp] = useState("");
@@ -173,7 +173,7 @@ export default function OkeechobeeEventPage() {
     setHelperName("");
     setHelperPhone("");
     setHelperEmail("");
-    setHelperType("General Volunteer");
+    setHelperType("General Help");
     setHelperNotes("");
     setShowHelperForm(false);
     setSavingHelper(false);
@@ -407,6 +407,19 @@ export default function OkeechobeeEventPage() {
   const helperCount = (event.timeline || []).filter((item: any) =>
     String(item.label || "").toLowerCase().includes(" joined as ")
   ).length;
+
+  const projectHelperOptions = Array.from(
+    new Set([
+      ...(Array.isArray(event.project_needs)
+        ? event.project_needs
+            .map((need: any) => formatLookingForItem(need))
+            .filter(Boolean)
+        : []),
+      "General Help",
+      "Project Coordinator",
+      "Other",
+    ])
+  );
 
   const responseRate =
     (event.views || 0) > 0
@@ -698,13 +711,11 @@ export default function OkeechobeeEventPage() {
                   value={helperType}
                   onChange={(e) => setHelperType(e.target.value)}
                 >
-                  <option>Ramp Construction</option>
-                  <option>Materials</option>
-                  <option>Transportation</option>
-                  <option>Work Opportunity</option>
-                  <option>General Volunteer</option>
-                  <option>Project Coordinator</option>
-                  <option>Other</option>
+                  {projectHelperOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
                 </select>
               </label>
 
